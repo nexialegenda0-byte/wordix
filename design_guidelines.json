@@ -1,0 +1,142 @@
+{
+  "theme": "LIGHT",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "vibe": "Clean, authoritative, function-first, optimistic learning with modern accents",
+  "colors": {
+    "background": {
+      "default": "#FFFFFF",
+      "subtle": "#F7F9FC",
+      "card": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "disabled": "#94A3B8"
+    },
+    "primary": {
+      "DEFAULT": "#0047FF",
+      "hover": "#003BD6",
+      "light": "#EFF4FF"
+    },
+    "accent_green": {
+      "DEFAULT": "#00C853",
+      "hover": "#00AA44",
+      "light": "#E6FFED"
+    },
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-4xl tracking-tight font-black text-slate-900",
+      "h2": "text-2xl tracking-tight font-bold text-slate-800",
+      "h3": "text-xl font-semibold text-slate-800",
+      "body": "text-base leading-relaxed text-slate-600",
+      "small": "text-sm font-medium tracking-wide text-slate-500",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-slate-400"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-md mx-auto min-h-[100dvh] bg-slate-50 pb-24 relative overflow-hidden shadow-2xl",
+    "padding": "p-6 sm:p-8",
+    "card_radius": "rounded-3xl",
+    "button_radius": "rounded-2xl",
+    "bento_grid": "grid grid-cols-2 gap-4"
+  },
+  "components": {
+    "Card": {
+      "style": "bg-white rounded-3xl p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "hover": "transform -translate-y-1 shadow-[0_12px_40px_rgb(0,0,0,0.08)] transition-all duration-300"
+    },
+    "Button": {
+      "primary": "bg-[#0047FF] text-white rounded-2xl py-4 px-6 font-bold text-lg w-full flex items-center justify-center gap-2 hover:bg-[#003BD6] transition-colors focus:ring-4 focus:ring-blue-100 outline-none",
+      "success": "bg-[#00C853] text-white rounded-2xl py-4 px-6 font-bold text-lg w-full flex items-center justify-center gap-2 hover:bg-[#00AA44] transition-colors focus:ring-4 focus:ring-green-100 outline-none",
+      "outline": "border-2 border-slate-200 bg-transparent text-slate-700 rounded-2xl py-4 px-6 font-bold text-lg w-full hover:border-[#0047FF] hover:text-[#0047FF] hover:bg-blue-50 transition-colors focus:ring-4 focus:ring-blue-50 outline-none"
+    },
+    "ProgressBar": {
+      "track": "h-3 bg-slate-100 rounded-full overflow-hidden w-full",
+      "fill": "h-full bg-gradient-to-r from-[#0047FF] to-[#00C853] rounded-full transition-all duration-700 ease-out"
+    },
+    "BottomTabNavigation": {
+      "wrapper": "fixed bottom-0 left-0 right-0 max-w-md mx-auto h-20 bg-white/90 backdrop-blur-xl border-t border-slate-100 flex justify-around items-center px-2 z-50 rounded-t-3xl shadow-[0_-10px_40px_rgb(0,0,0,0.05)]",
+      "item": "flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 transition-colors py-2 px-4 rounded-xl",
+      "active_item": "text-[#0047FF] bg-blue-50/50"
+    }
+  },
+  "screens": {
+    "Home": {
+      "description": "Main dashboard for the learner.",
+      "layout": [
+        "Header: Title 'Ingliz tilini oson o\\'rganing' (H1) + Daily Streak indicator (Flame icon + day count).",
+        "Hero: Generated 3D illustration centered to make it inviting.",
+        "Stats Grid: Bento grid (2 cols) showing minimal stats (words learned, accuracy).",
+        "Action: Prominent 'Boshlash' (Start) primary button at the bottom (above nav)."
+      ]
+    },
+    "Lessons": {
+      "description": "Vocabulary learning interface.",
+      "layout": [
+        "Header: 'Bugungi Dars' (Today's Lesson).",
+        "Flashcard: Large centered card. Contains:",
+        "- Top right: TTS Audio Button (Phosphor SpeakerHigh icon, text-[#0047FF]).",
+        "- Center: English Word (H1, text-center, tight spacing).",
+        "- Center sub: Uzbek Translation (H3, text-slate-500, text-center).",
+        "- Bottom area: Example sentence in English and Uzbek (body text).",
+        "Action: 'O\\'rganildi' (Learned) success button."
+      ]
+    },
+    "Quiz": {
+      "description": "Multiple choice testing screen.",
+      "layout": [
+        "Header: Progress bar at the top indicating current question out of total.",
+        "Question: The English word or translation prompt (H2).",
+        "Options: 4 stacked outline buttons with possible answers.",
+        "Result View: Shows final score, accuracy %, and 'Davom etish' (Continue) button."
+      ]
+    },
+    "Progress": {
+      "description": "Analytics and tracking.",
+      "layout": [
+        "Header: 'Sizning Natijangiz' (Your Progress) + Hero illustration.",
+        "Metrics List: Vertical list of cards for 'O\\'rganilgan so\\'zlar' (Learned words), 'To\\'g\\'ri javoblar' (Accuracy), 'Barcha testlar' (Quizzes taken).",
+        "Visualization: Include ProgressBars inside the metric cards to show completion towards a goal."
+      ]
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "category": "home_hero_illustration",
+        "url": "https://static.prod-images.emergentagent.com/jobs/91a91f8f-65fe-4528-89d8-bdea8afb6bc3/images/ea276751e811d2160f23559efba1fe551cd24d1609f817f0883fccc1c0f057ff.png",
+        "description": "Clean 3D illustration of a lightbulb and stacked books with modern cobalt blue and emerald green accents."
+      },
+      {
+        "category": "progress_illustration",
+        "url": "https://static.prod-images.emergentagent.com/jobs/91a91f8f-65fe-4528-89d8-bdea8afb6bc3/images/f20910ae2cffd82befc4a1ce72d710143cdfdf1162c9f709736e9a7aa4c73b9a.png",
+        "description": "Clean 3D illustration of a target with an arrow and a trophy for the progress screen."
+      }
+    ],
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "installation": "yarn add @phosphor-icons/react",
+      "instructions": "Use Phosphor icons. Duotone weight for large decorative icons (like streak flame or empty states), and Bold weight for UI actions (play TTS, nav items)."
+    }
+  },
+  "interactions": {
+    "animations": "Use framer-motion for smooth screen transitions (AnimatePresence slide in/out), micro-interactions on buttons (scale: 0.95 on tap), and smooth width transitions on ProgressBars.",
+    "tts_logic": "Use the standard browser Web Speech API (window.speechSynthesis) to pronounce the English words when the TTS icon is clicked. Set lang to 'en-US'.",
+    "accessibility": "CRITICAL: All buttons, bottom tab items, and quiz options MUST have data-testid attributes (e.g., data-testid='boshlash-button', data-testid='nav-lessons', data-testid='tts-button')."
+  },
+  "instructions_to_main_agent": [
+    "Build a mobile-first responsive web app using React (.js files) and Tailwind CSS, simulating an Expo mobile layout.",
+    "Confine the main application view within a max-width container (e.g. max-w-md mx-auto) to mimic a mobile phone screen on desktop browsers.",
+    "Implement the 4 main screens (Home, Lessons, Quiz, Progress) and navigate between them using the BottomTabNavigation.",
+    "Use standard pure HTML/Tailwind for layouts and custom components. Avoid heavy Shadcn wrapper components if they break the mobile layout fluidity.",
+    "Create reusable Card, Button, and ProgressBar components matching the JSON design specs.",
+    "Add 'data-testid' attributes to all interactive elements to support automated testing.",
+    "Ensure 'Outfit' and 'Manrope' fonts are loaded via Google Fonts in index.html or injected globally."
+  ]
+}
