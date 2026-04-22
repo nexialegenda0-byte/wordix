@@ -36,6 +36,7 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <View style={{ flex: 1 }}>
+            <Text style={styles.brand}>Wordix</Text>
             <Text style={styles.overline}>UZBEK → ENGLISH</Text>
             <Text testID="home-title" style={styles.title}>
               Ingliz tilini{'\n'}oson o‘rganing
@@ -108,6 +109,13 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     letterSpacing: 2,
     marginBottom: 6,
+  },
+  brand: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#0047FF',
+    letterSpacing: -0.5,
+    marginBottom: 4,
   },
   title: {
     fontSize: 30,

@@ -17,13 +17,18 @@ export const getLearnedWords = async () => {
 };
 
 export const addLearnedWord = async (word) => {
-  const current = await getLearnedWords();
-  if (!current.includes(word)) {
-    const updated = [...current, word];
-    await AsyncStorage.setItem(KEYS.LEARNED, JSON.stringify(updated));
-    return updated;
+  try {
+    const current = await getLearnedWords();
+    if (!current.includes(word)) {
+      const updated = [...current, word];
+      await AsyncStorage.setItem(KEYS.LEARNED, JSON.stringify(updated));
+      return updated;
+    }
+    return current;
+  } catch (e) {
+    console.warn('addLearnedWord failed:', e);
+    return await getLearnedWords();
   }
-  return current;
 };
 
 // Quiz results
