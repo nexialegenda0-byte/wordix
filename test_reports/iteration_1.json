@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only Expo English-learning app fully tested on mobile viewport (390x844) via the public preview URL. All 7 requested feature flows work end-to-end: Home title/stats/streak/Boshlash, Lessons (10 cards with TTS + O'rganildi persistence and O'rganilgan badge), Quiz (question/options/feedback/final score 10/10/restart + AsyncStorage save), Progress (learned/accuracy/quizzes/streak cards + 3 progress bars), cross-screen data sync (Home 'Oxirgi test' became '10/10' and learned count '2' after flows). Storage persistence across navigation verified. Only one defect found: tab-bar testIDs (nav-home/nav-lessons/nav-quiz/nav-progress) are NOT emitted in the DOM on Expo web because react-navigation's tabBarTestID is applied only on native. No runtime errors, no red screens, no console errors (only harmless shadow*/pointerEvents deprecation warnings).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "app/(tabs)/_layout.tsx (bottom Tabs)",
+        "issue": "tabBarTestID prop on <Tabs.Screen options> is NOT rendered as data-testid on web. Requested testIDs nav-home, nav-lessons, nav-quiz, nav-progress are absent in the DOM (confirmed by querying document for [data-testid] and [role='tab']). Tabs work functionally and can be tapped by role+text, but automated tests cannot target them via the required testIDs.",
+        "testID": "nav-home / nav-lessons / nav-quiz / nav-progress",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_1.json"
+  ],
+  "action_items": [
+    "Fix bottom-tab testIDs for web: replace tabBarTestID with a custom tabBarButton that forwards testID to a Pressable/TouchableOpacity. Example: options={{ tabBarButton: (props) => <Pressable testID='nav-home' {...props} /> }}. Apply for nav-home, nav-lessons, nav-quiz, nav-progress so playwright selectors [data-testid='nav-*'] resolve on Expo web."
+  ],
+  "critical_code_review_comments": [
+    "tabBarTestID in Tabs.Screen options is a no-op on react-navigation web; use tabBarButton override to guarantee data-testid in DOM.",
+    "All other code is clean: testIDs present on all interactive elements, StyleSheet used everywhere, Text components wrap all strings, AsyncStorage utils are safe with try/catch, useFocusEffect correctly refreshes stats on tab focus."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "N/A (no backend)",
+    "frontend": "~95% (6/7 fully pass; tab navigation works but fails the 'nav-* testID' requirement)"
+  },
+  "seed_data_creation": "None. Used localStorage.clear() before quiz run to verify fresh-state progression. App has 10 hardcoded vocab and 10 quiz questions (verified).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use mobile viewport 390x844. Preview URL in frontend/.env (https://language-learn-app-5.preview.emergentagent.com). Tabs currently cannot be clicked via [data-testid='nav-home'] etc. Workaround: page.locator('[role=\"tab\"]', has_text='Bosh'|'Darslar'|'Test'|'Natija'). Verified flows: Boshlash->Lessons navigation, O'rganildi click -> O'rganilgan badge + persisted count on Home/Progress, Quiz answers -> feedback colors -> final 10/10 screen -> restart -> Home 'Oxirgi test' shows 10/10 and Progress shows accuracy 100% / quizzes 1.",
+  "rca_of_issue": "react-navigation/bottom-tabs on web does not wire tabBarTestID into the rendered <button role='tab'>. DOM inspection returned: tab buttons have role='tab' but no data-testid. Fix: pass a custom tabBarButton component that forwards testID to the underlying Pressable so testID is injected into the web DOM."
+}
