@@ -1,6 +1,9 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Platform } from 'react-native';
+import { StyleSheet, Platform, Pressable, PressableProps } from 'react-native';
+
+const makeTabButton = (testID: string) => (props: PressableProps) =>
+  <Pressable {...props} testID={testID} />;
 
 export default function TabsLayout() {
   return (
@@ -21,7 +24,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home" size={size} color={color} />
           ),
-          tabBarTestID: 'nav-home',
+          tabBarButton: makeTabButton('nav-home'),
         }}
       />
       <Tabs.Screen
@@ -31,7 +34,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="book" size={size} color={color} />
           ),
-          tabBarTestID: 'nav-lessons',
+          tabBarButton: makeTabButton('nav-lessons'),
         }}
       />
       <Tabs.Screen
@@ -41,7 +44,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="help-circle" size={size} color={color} />
           ),
-          tabBarTestID: 'nav-quiz',
+          tabBarButton: makeTabButton('nav-quiz'),
         }}
       />
       <Tabs.Screen
@@ -51,7 +54,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="stats-chart" size={size} color={color} />
           ),
-          tabBarTestID: 'nav-progress',
+          tabBarButton: makeTabButton('nav-progress'),
         }}
       />
     </Tabs>
